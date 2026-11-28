@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import prettierConfig from 'eslint-config-prettier';
 
 export default [
-  { ignores: ['dist', 'node_modules', 'coverage'] },
+  { ignores: ['dist', 'node_modules', 'coverage', '.nyc_output'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -45,6 +45,7 @@ export default [
         describe: 'readonly',
         it: 'readonly',
         beforeEach: 'readonly',
+        afterEach: 'readonly',
         expect: 'readonly',
       },
     },

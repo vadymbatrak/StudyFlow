@@ -1,0 +1,88 @@
+.wrapper {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background-color: var(--color-surface);
+}
+
+.brandPanel {
+  background-color: var(--color-sidebar-dark);
+  color: #f8fafc;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 32px;
+}
+
+.logoAccent {
+  color: var(--color-accent);
+}
+
+.heroTitle {
+  font-size: 1.85rem;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.heroText {
+  font-size: 0.9375rem;
+  color: #94a3b8;
+  margin-bottom: 28px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.featureCard {
+  background-color: var(--color-sidebar-surface);
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.featureTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+
+.featureDesc {
+  font-size: 0.8125rem;
+  color: #cbd5e1;
+}
+
+.footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-sidebar-surface);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+}
+
+@media (max-width: 900px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    display: none;
+  }
+}

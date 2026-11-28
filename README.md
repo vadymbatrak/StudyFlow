@@ -1,35 +1,37 @@
-# StudyFlow — Веб-додаток для організації навчання студентів
+# StudyFlow — Студентський веб-простір
 
-**StudyFlow** — це єдиний робочий простір для студентів університетів, що поєднує розумне планування дедлайнів (*Smart Priority Score*), Kanban-дошку лабораторних робіт, розклад занять, груповий хаб конспектів та вбудований режим фокусування Pomodoro.
+**StudyFlow** — односторінковий веб-додаток (React SPA) для організації навчального процесу студентів: розумне планування дедлайнів (*Smart Priority Score*), Kanban-дошка лабораторних робіт, розклад занять, груповий хаб конспектів і таймер фокусування Pomodoro.
 
-## Стек майбутньої реалізації
-- **Frontend:** React (SPA), React Router
-- **Дизайн:** Модульна дизайн-система (світла та темна теми, адаптивність Desktop / Mobile)
+## Стек технологій
+- **Core:** React 18, Vite 5
+- **Стилізація:** CSS Modules + CSS Custom Properties (без сторонніх CSS-фреймворків)
+- **Якість коду:** ESLint 9 (Flat Config), Prettier 3
+- **Git Hooks:** Husky 9 + lint-staged (автоматичний лінтинг і форматування перед кожним комітом)
+- **Тестування:** Cypress 13 (Component / Unit тести + E2E тести)
 
-## Структура сторінок (Дизайн)
-1. **Авторизація / Реєстрація** (`/auth/login`, `/auth/register`) — `docs/design/02_auth_login_register.png`
-2. **Головний дашборд** (`/dashboard`) — `docs/design/03_dashboard_desktop.png`
-3. **Дошка завдань та лабораторних робіт (Kanban)** (`/tasks/board`) — `docs/design/04_kanban_tasks_board.png`
-4. **Груповий хаб** (`/groups/:id`) — `docs/design/05_group_hub.png`
-5. **Адаптивна мобільна версія та режим фокусування** — `docs/design/06_mobile_responsive.png`
-6. **UI Kit / Дизайн-система** — `docs/design/01_ui_kit_design_system.png`
+## Швидкий старт
+```bash
+npm install
+npm run dev
+```
 
-## Попередній перегляд дизайну
+## Основні команди
+- `npm run dev` — запуск локального сервера розробки (Vite)
+- `npm run build` — продакшн-збірка проєкту
+- `npm run lint` / `npm run lint:fix` — перевірка та виправлення коду ESLint
+- `npm run format` — форматування коду Prettier
+- `npm run cy:open` — відкрити інтерфейс Cypress (Component & E2E)
+- `npm run test:unit` — запуск компонент-тестів Cypress у headless-режимі
+- `npm run test:e2e` — запуск E2E-тестів Cypress у headless-режимі
 
-### Дизайн-система (UI Kit)
-![UI Kit](docs/design/01_ui_kit_design_system.png)
+## Архітектура (`src/`)
+Використано гібридну **Feature-Based** структуру:
+- `src/app/` — кореневий компонент та провайдери
+- `src/pages/` — сторінки маршрутів (`AuthPage`, `DashboardPage`, `KanbanPage`, `GroupHubPage`, `NotFoundPage`)
+- `src/layouts/` — спільні оболонки (`MainLayout`, `AuthLayout`)
+- `src/features/` — ізольовані бізнес-модулі (`auth`, `dashboard`, `tasks`, `groups`, `pomodoro`)
+- `src/components/ui/` — базові UI-примітиви (`Button`, `Badge`, `Card`, `Input`)
+- `src/hooks/`, `src/services/`, `src/utils/`, `src/styles/` — спільна інфраструктура
 
-### Сторінка авторизації
-![Auth](docs/design/02_auth_login_register.png)
-
-### Головний дашборд
-![Dashboard](docs/design/03_dashboard_desktop.png)
-
-### Дошка завдань (Kanban)
-![Kanban](docs/design/04_kanban_tasks_board.png)
-
-### Груповий хаб
-![Group Hub](docs/design/05_group_hub.png)
-
-### Мобільна адаптація
-![Mobile](docs/design/06_mobile_responsive.png)
+## Дизайн та мокапи
+Усі попередні мокапи, UI Kit та фінальні макети сторінок збережено в директорії `docs/design/`.

@@ -1,32 +1,32 @@
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import styles from './MainLayout.module.css';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Головний дашборд' },
-  { id: 'kanban', label: 'Завдання та лаби' },
-  { id: 'groups', label: 'Груповий хаб (ІПЗ-11)' },
-  { id: 'auth', label: 'Авторизація (вихід)' },
+  { to: '/dashboard', label: 'Головний дашборд', mobileLabel: 'Дашборд' },
+  { to: '/tasks', label: 'Завдання та лаби', mobileLabel: 'Задачі' },
+  { to: '/groups', label: 'Груповий хаб (ІПЗ-11)', mobileLabel: 'Група' },
+  { to: '/auth', label: 'Авторизація (вихід)', mobileLabel: 'Вихід' },
 ];
 
-export function MainLayout({ activePage = 'dashboard', onSelectPage, children }) {
+export function MainLayout() {
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
         <div>
-          <div className={styles.logo}>
+          <Link to="/dashboard" className={styles.logo}>
             Study<span className={styles.logoAccent}>Flow</span>
-          </div>
+          </Link>
           <nav className={styles.nav} aria-label="Основна навігація">
             {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectPage && onSelectPage(item.id)}
-                className={`${styles.navItem} ${
-                  activePage === item.id ? styles.navItemActive : ''
-                }`}
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `${styles.navItem} ${isActive ? styles.navItemActive : ''}`
+                }
               >
                 {item.label}
-              </button>
+              </NavLink>
             ))}
           </nav>
         </div>
@@ -37,20 +37,21 @@ export function MainLayout({ activePage = 'dashboard', onSelectPage, children })
         </div>
       </aside>
 
-      <main className={styles.main}>{children}</main>
+      <main className={styles.main}>
+        <Outlet />
+      </main>
 
       <nav className={styles.mobileNav} aria-label="Мобільна навігація">
         {NAV_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onSelectPage && onSelectPage(item.id)}
-            className={`${styles.mobileItem} ${
-              activePage === item.id ? styles.mobileItemActive : ''
-            }`}
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) =>
+              `${styles.mobileItem} ${isActive ? styles.mobileItemActive : ''}`
+            }
           >
-            {item.label.split(' ')[0]}
-          </button>
+            {item.mobileLabel}
+          </NavLink>
         ))}
       </nav>
     </div>

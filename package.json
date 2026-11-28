@@ -17,20 +17,19 @@
     "test:e2e": "cypress run --e2e",
     "server": "node server/index.js",
     "dev:full": "concurrently \"npm run server\" \"npm run dev\"",
-    "test:coverage": "cypress run --component && nyc report --reporter=text --reporter=html"
+    "test:coverage": "cypress run --component && nyc report --reporter=text --reporter=html",
+    "test:e2e:open": "cypress open --e2e"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.21.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-router-dom": "^6.28.0",
+    "express": "^4.21.1",
+    "cors": "^2.8.5"
   },
   "devDependencies": {
-    "@cypress/code-coverage": "^3.13.5",
     "@eslint/js": "^9.15.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "concurrently": "^9.1.0",
     "cypress": "^13.15.2",
     "eslint": "^9.15.0",
     "eslint-config-prettier": "^9.1.0",
@@ -40,10 +39,12 @@
     "globals": "^15.12.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.10",
-    "nyc": "^17.1.0",
     "prettier": "^3.3.3",
     "vite": "^5.4.11",
-    "vite-plugin-istanbul": "^5.0.0"
+    "concurrently": "^9.1.0",
+    "@cypress/code-coverage": "^3.12.0",
+    "vite-plugin-istanbul": "^5.0.0",
+    "nyc": "^17.1.0"
   },
   "lint-staged": {
     "*.{js,jsx}": [

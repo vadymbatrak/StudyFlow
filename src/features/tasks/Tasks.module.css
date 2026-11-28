@@ -1,0 +1,85 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-card);
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pillActive {
+  background-color: var(--color-sidebar-active);
+  border-color: var(--color-sidebar-active);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.column {
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.columnTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.counter {
+  background-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.taskCard {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.taskTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 8px 0 6px;
+}
+
+.taskDesc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.taskFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-surface-alt);
+  padding-top: 8px;
+}
+
+.points {
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}

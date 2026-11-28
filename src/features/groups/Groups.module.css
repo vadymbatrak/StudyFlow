@@ -1,0 +1,71 @@
+.sectionTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.notesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.noteCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.noteTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 8px 0 6px;
+}
+
+.noteMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.projectRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-surface-alt);
+  font-size: 0.85rem;
+}
+
+.projectRow:last-child {
+  border-bottom: none;
+}
+
+.announcement {
+  padding: 12px 14px;
+  background-color: var(--color-surface);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 12px;
+}
+
+.announcement:last-child {
+  margin-bottom: 0;
+}
+
+.annTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.annText {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+@media (max-width: 700px) {
+  .notesGrid {
+    grid-template-columns: 1fr;
+  }
+}

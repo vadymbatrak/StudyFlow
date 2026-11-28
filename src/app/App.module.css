@@ -1,0 +1,25 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-sidebar-dark);
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  max-width: 520px;
+}

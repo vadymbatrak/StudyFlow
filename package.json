@@ -14,12 +14,16 @@
     "prepare": "husky",
     "cy:open": "cypress open",
     "test:unit": "cypress run --component",
-    "test:e2e": "cypress run --e2e"
+    "test:e2e": "cypress run --e2e",
+    "server": "node server/index.js",
+    "dev:full": "concurrently \"npm run server\" \"npm run dev\""
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-router-dom": "^6.28.0",
+    "express": "^4.21.1",
+    "cors": "^2.8.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",
@@ -34,7 +38,8 @@
     "husky": "^9.1.7",
     "lint-staged": "^15.2.10",
     "prettier": "^3.3.3",
-    "vite": "^5.4.11"
+    "vite": "^5.4.11",
+    "concurrently": "^9.1.0"
   },
   "lint-staged": {
     "*.{js,jsx}": [

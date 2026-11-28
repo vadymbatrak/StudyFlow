@@ -26,3 +26,13 @@
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
+
+.inputError {
+  border-color: var(--color-critical);
+  background-color: #fef2f2;
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: var(--color-critical-text);
+}

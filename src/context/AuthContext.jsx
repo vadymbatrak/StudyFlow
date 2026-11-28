@@ -34,6 +34,22 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
 
+  // Перевірка активної сесії на Express-сервері при старті
+  useEffect(() => {
+    const token = getStoredToken();
+    if (!token || token.includes('demo-token')) return;
+    apiRequest('/auth/me')
+      .then((data) => {
+        if (data?.user) setUser(data.user);
+      })
+      .catch((err) => {
+        if (err.status === 401) {
+          setStoredToken(null);
+          setUser(null);
+        }
+      });
+  }, []);
+
   const login = useCallback(async ({ email, password }) => {
     setLoading(true);
     setError('');
@@ -54,8 +70,7 @@ export function AuthProvider({ children }) {
         setUser(data.user);
         return data.user;
       } catch (networkErr) {
-        // Якщо бекенд (Лаб №7) ще не запущений, використовуємо локальну сесію
-        if (networkErr.message.includes('HTTP error')) {
+        if (networkErr.status) {
           throw networkErr;
         }
         const fallbackUser = {
@@ -100,7 +115,7 @@ export function AuthProvider({ children }) {
         setUser(data.user);
         return data.user;
       } catch (networkErr) {
-        if (networkErr.message.includes('HTTP error')) {
+        if (networkErr.status) {
           throw networkErr;
         }
         const fallbackUser = {
@@ -122,17 +137,30 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const loginWithOAuth = useCallback((provider) => {
-    const demoUser = {
-      id: 'oauth-1',
-      name: provider === 'GitHub' ? 'GitHub Студент' : 'Студент УжНУ',
-      email: 'student.ipz@student.uzhnu.edu.ua',
-      group: 'ІПЗ-11',
-      faculty: 'ФІТ • Інженерія ПЗ',
-    };
-    setStoredToken('oauth-demo-token');
-    setUser(demoUser);
-    return demoUser;
+  const loginWithOAuth = useCallback(async (provider) => {
+    try {
+      const data = await apiRequest('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: 'student.ipz@student.uzhnu.edu.ua',
+          password: '123456',
+        }),
+      });
+      setStoredToken(data.token);
+      setUser(data.user);
+      return data.user;
+    } catch {
+      const demoUser = {
+        id: 'oauth-1',
+        name: provider === 'GitHub' ? 'GitHub Студент' : 'Студент УжНУ',
+        email: 'student.ipz@student.uzhnu.edu.ua',
+        group: 'ІПЗ-11',
+        faculty: 'ФІТ • Інженерія ПЗ',
+      };
+      setStoredToken('oauth-demo-token');
+      setUser(demoUser);
+      return demoUser;
+    }
   }, []);
 
   const logout = useCallback(() => {

@@ -29,7 +29,9 @@ export async function apiRequest(endpoint, options = {}) {
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || `HTTP error ${response.status}`);
+    const err = new Error(errorData.message || `HTTP error ${response.status}`);
+    err.status = response.status;
+    throw err;
   }
 
   return response.json();

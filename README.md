@@ -1,25 +1,31 @@
-# StudyFlow — Студентський веб-простір
+# StudyFlow — Full-Stack студентський веб-простір
 
-**StudyFlow** — односторінковий веб-додаток (React SPA) для організації навчального процесу студентів: розумне планування дедлайнів (*Smart Priority Score*), Kanban-дошка лабораторних робіт, розклад занять, груповий хаб конспектів і таймер фокусування Pomodoro.
+**StudyFlow** — повноцінний веб-додаток (React SPA + Node.js/Express REST API) для організації навчального процесу студентів.
 
 ## Стек технологій
-- **Core:** React 18, Vite 5
-- **Маршрутизація:** React Router v6 (`react-router-dom`)
-- **Стилізація:** CSS Modules + CSS Custom Properties (без сторонніх CSS-фреймворків)
-- **Якість коду:** ESLint 9 (Flat Config), Prettier 3
-- **Git Hooks:** Husky 9 + lint-staged
-- **Тестування:** Cypress 13 (Component / Unit тести + E2E тести)
+- **Frontend:** React 18, Vite 5, React Router v6, CSS Modules
+- **Backend (Лаб №7):** Node.js, Express 4, CORS, JWT (HS256 через `node:crypto`), хешування паролів (`scrypt`), файлове JSON-сховище (`server/data/db.json`)
+- **Якість коду та тести:** ESLint 9, Prettier 3, Husky 9, Cypress 13
 
-## Маршрути застосунку
-- `/` — автоматичне перенаправлення на `/dashboard`
-- `/auth` (`/auth/login`, `/auth/register`) — сторінка авторизації та реєстрації (`AuthLayout`)
-- `/dashboard` — головний дашборд студента (`MainLayout`)
-- `/tasks` — Kanban-дошка лабораторних робіт (`MainLayout`)
-- `/groups` — груповий хаб конспектів і оголошень (`MainLayout`)
-- `*` — сторінка помилки 404 (`NotFoundPage`)
-
-## Швидкий старт
+## Запуск Frontend + Backend
 ```bash
 npm install
-npm run dev
+npm run dev:full
 ```
+Або окремо у двох терміналах:
+```bash
+npm run server   # Express API на http://localhost:3001
+npm run dev      # React UI на http://localhost:5173
+```
+
+## Демо-доступ
+- **Email:** `student.ipz@student.uzhnu.edu.ua`
+- **Пароль:** `123456`
+
+## REST API Ендпоінти (`/api`)
+- `GET /api/health` — перевірка стану сервера
+- `POST /api/auth/register` — реєстрація нового студента (хешування пароля + видача JWT)
+- `POST /api/auth/login` — авторизація студента
+- `GET /api/auth/me` — отримання профілю поточного користувача *(Bearer Token)*
+- `GET /api/tasks`, `POST /api/tasks`, `PATCH /api/tasks/:id`, `DELETE /api/tasks/:id` — CRUD лабораторних робіт *(Bearer Token)*
+- `GET /api/group`, `POST /api/group/notes`, `PATCH /api/group/projects/:id` — дані групового хабу *(Bearer Token)*

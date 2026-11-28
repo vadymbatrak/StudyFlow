@@ -1,6 +1,21 @@
 import styles from './Input.module.css';
 
-export function Input({ label, id, type = 'text', placeholder = '', defaultValue = '' }) {
+export function Input({
+  label,
+  id,
+  type = 'text',
+  placeholder = '',
+  value,
+  defaultValue,
+  onChange,
+  error = '',
+  required = false,
+}) {
+  const inputProps =
+    value !== undefined
+      ? { value, onChange }
+      : { defaultValue, onChange };
+
   return (
     <div className={styles.field}>
       {label && (
@@ -12,9 +27,11 @@ export function Input({ label, id, type = 'text', placeholder = '', defaultValue
         id={id}
         type={type}
         placeholder={placeholder}
-        defaultValue={defaultValue}
-        className={styles.input}
+        required={required}
+        className={`${styles.input} ${error ? styles.inputError : ''}`}
+        {...inputProps}
       />
+      {error && <span className={styles.errorText}>{error}</span>}
     </div>
   );
 }

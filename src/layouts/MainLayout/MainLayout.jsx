@@ -1,14 +1,22 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../hooks';
 import styles from './MainLayout.module.css';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Головний дашборд', mobileLabel: 'Дашборд' },
   { to: '/tasks', label: 'Завдання та лаби', mobileLabel: 'Задачі' },
-  { to: '/groups', label: 'Груповий хаб (ІПЗ-11)', mobileLabel: 'Група' },
-  { to: '/auth', label: 'Авторизація (вихід)', mobileLabel: 'Вихід' },
+  { to: '/groups', label: 'Груповий хаб', mobileLabel: 'Група' },
 ];
 
 export function MainLayout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/auth');
+  };
+
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
@@ -28,12 +36,27 @@ export function MainLayout() {
                 {item.label}
               </NavLink>
             ))}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className={styles.navItem}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                textAlign: 'left',
+                cursor: 'pointer',
+              }}
+            >
+              Вийти з акаунту
+            </button>
           </nav>
         </div>
 
         <div className={styles.userBox}>
-          <div className={styles.userName}>Студент І курсу</div>
-          <div>ФІТ • Інженерія ПЗ</div>
+          <div className={styles.userName}>{user?.name || 'Студент І курсу'}</div>
+          <div>
+            {user?.group || 'ІПЗ-11'} • {user?.faculty || 'ФІТ • Інженерія ПЗ'}
+          </div>
         </div>
       </aside>
 
@@ -53,6 +76,14 @@ export function MainLayout() {
             {item.mobileLabel}
           </NavLink>
         ))}
+        <button
+          type="button"
+          onClick={handleLogout}
+          className={styles.mobileItem}
+          style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+        >
+          Вихід
+        </button>
       </nav>
     </div>
   );

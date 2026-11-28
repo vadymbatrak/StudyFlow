@@ -14,9 +14,11 @@
 }
 
 .logo {
+  display: block;
   font-size: 1.4rem;
   font-weight: 700;
   color: #ffffff;
+  text-decoration: none;
   padding-left: 10px;
   margin-bottom: 24px;
 }
@@ -32,14 +34,18 @@
 }
 
 .navItem {
+  display: block;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
   color: #94a3b8;
-  background: transparent;
-  border: none;
-  text-align: left;
-  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navItem:hover {
+  background-color: var(--color-sidebar-surface);
+  color: #f8fafc;
 }
 
 .navItemActive {
@@ -99,12 +105,10 @@
   }
 
   .mobileItem {
-    background: none;
-    border: none;
+    text-decoration: none;
     font-size: 0.75rem;
     color: var(--color-text-muted);
     font-weight: 600;
-    cursor: pointer;
   }
 
   .mobileItemActive {

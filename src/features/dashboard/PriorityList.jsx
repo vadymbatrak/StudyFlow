@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom';
 import { Badge, Card } from '../../components/ui';
 import styles from './DashboardWidgets.module.css';
 
 const DEADLINES = [
   {
-    title: 'Лабораторна №4: Базова верстка React (CSS Modules)',
+    title: 'Лабораторна №5: Маршрутизація React Router',
     meta: 'Веб-технології • Вага: 10 балів • Дедлайн: Завтра, 23:59',
     badge: 'Критичний (96)',
     tone: 'red',
@@ -33,7 +34,9 @@ export function PriorityList() {
     <Card>
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>Пріоритетні дедлайни (Smart Priority Score)</h2>
-        <span className={styles.sectionLink}>Усі завдання →</span>
+        <Link to="/tasks" className={styles.sectionLink} style={{ textDecoration: 'none' }}>
+          Усі завдання →
+        </Link>
       </div>
       <div className={styles.list}>
         {DEADLINES.map((task) => (

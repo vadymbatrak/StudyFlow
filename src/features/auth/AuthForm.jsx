@@ -1,7 +1,15 @@
+import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '../../components/ui';
 import styles from './AuthForm.module.css';
 
 export function AuthForm() {
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    navigate('/dashboard');
+  };
+
   return (
     <div className={styles.card}>
       <div className={styles.tabs} role="tablist">
@@ -16,7 +24,7 @@ export function AuthForm() {
       <h2 className={styles.title}>З поверненням!</h2>
       <p className={styles.subtitle}>Увійдіть за допомогою університетської пошти або GitHub</p>
 
-      <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <Input
           id="auth-email"
           type="email"
@@ -48,8 +56,12 @@ export function AuthForm() {
       <div className={styles.divider}>— або продовжити через —</div>
 
       <div className={styles.oauthGrid}>
-        <Button variant="outline">Google (УжНУ)</Button>
-        <Button variant="outline">GitHub Account</Button>
+        <Button variant="outline" onClick={() => navigate('/dashboard')}>
+          Google (УжНУ)
+        </Button>
+        <Button variant="outline" onClick={() => navigate('/dashboard')}>
+          GitHub Account
+        </Button>
       </div>
 
       <div className={styles.infoBox}>
